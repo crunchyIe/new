@@ -1,0 +1,121 @@
+body {
+    margin: 0%;
+    padding: 0%;
+  
+    background-image: url('img.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: 100% 100%;
+}innov
+.btn {
+    background-color: rgb(67, 115, 157);
+}
+.container {
+    background-color: transparent;
+    
+}
+.footer {
+     background-color: transparent;
+     border-top: solid white 0.3px;
+}
+.navbar {
+    background-color: transparent;
+    border-bottom: solid white 0.1px;
+    font-family: 'Times New Roman', Times, serif;
+}
+.card-text {
+    font-size: large;
+}
+
+.feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+}
+
+.question {
+    background-color: rgba(113, 162, 211, 0.5);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(59, 14, 59, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+.btn,
+.form-control,
+.form-check-input {
+    transition: all 0.4s ease;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    .question {
+        padding: 1rem;
+    }
+}
+
+#home {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+}
+
+.border-top {
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+@media (max-width: 992px) {
+    .col-lg-8,
+    .col-lg-4 {
+        width: 100%;
+        margin-bottom: 1.5rem;
+    }
+}
+
+#loading {
+    display: flex;
+    align-items: center;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+section {
+    transition: opacity 0.3s ease;
+}
+
+section.d-none {
+    display: none !important;
+    opacity: 0;
+}
+
+footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+

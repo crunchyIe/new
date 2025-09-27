@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepGaze - AI-Powered Quiz Generator</title>
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="javaScript.js"></script>
+    
+            
+
+</head>
+
+<body style="background-color: transparent;">
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dak">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-eye me-2"></i>
+                DeepGaze
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+    
+        <section id="home" class="py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 style="font-family: 'Times New Roman', Times, serif;" class="display-4 fw-bold mb-3">Generate quizzes with AI</h1>
+                    <p style="font-family: 'Times New Roman', Times, serif;" class="lead mb-4">Upload your study materials and let our AI create personalized quizzes to
+                        enhance your learning experience.</p>
+                    <a href="#upload-section" class="btn btn-primary btn-lg">
+                        <i class="fas fa-file-upload me-2"></i>Upload Document
+                    </a>
+                </div>
+                
+            </div>
+        </section>
+        <section id="upload-section" class="py-5 border-top">
+            <h2 style="font-family: 'Times New Roman', Times, serif;" class="mb-4">Upload Your Study Material</h2>
+            <div class="row">
+                <div class="col-lg-8">
+
+
+                    <div style="background-color: transparent; border: solid white 0.5px; border-radius: 30px;" class="card bg-dark">
+                        <div class="card-body">
+                            <form id="upload-form">
+                                <div class="mb-3">
+                                    <label for="document" class="form-label">Select a text file (.txt)</label>
+                                    <input class="form-control" type="file" id="document" name="document" accept=".txt"
+                                        required>
+                                    <div class="form-text">Only .txt files are supported at the moment</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="quiz-name" class="form-label">Quiz Name</label>
+                                    <input type="text" class="form-control" id="quiz-name" name="quiz_name"
+                                        placeholder="My Biology Quiz" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="num-questions" class="form-label">Number of Questions</label>
+                                    <input type="number" class="form-control" id="num-questions" name="num_questions"
+                                        min="3" max="20" value="5" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="generate-btn">
+                                    <i class="fas fa-magic me-2"></i>Generate Quiz
+                                </button>
+                                <div id="loading" class="d-none mt-3">
+                                    <div class="spinner-border text-primary me-2" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <span>Analyzing content and generating quiz...</span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-4">
+                    <div  style="background-color: transparent; border: solid white 0.5px; border-radius: 30px;" class="card bg-dark h-100">
+                        <div class="card-body">
+                            <h5 style="font-family: 'Times New Roman', Times, serif;" class="card-title">Tips for Better Quizzes</h5>
+                            <ul class="card-text">
+                                <li>Upload well-structured and right content</li>
+                                <li>Include definitions and key terms</li>
+                                <li>Make sure text is clear and concise</li>
+                                <li>Longer documents provide more question variety</li>
+                                <li>Review the generated quiz for accuracy</li>
+                                <li>Uplift your performance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="quiz-section" class="py-5 border-top d-none">
+            <h2 class="mb-4">Your Generated Quiz</h2>
+            <div class="card bg-dark">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 id="quiz-title" class="h5 mb-0">Quiz Title</h3>
+                    <span id="quiz-progress" class="badge bg-primary">Question 1 of 5</span>
+                </div>
+                <div class="card-body">
+                    <div id="quiz-container">
+                        <!-- Quiz questions will be inserted here by JavaScript -->
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between">
+                        <button id="prev-btn" class="btn btn-secondary" disabled>
+                            <i class="fas fa-arrow-left me-2"></i>Previous
+                        </button>
+                        <button id="next-btn" class="btn btn-primary">
+                            Next<i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="results-section" class="py-5 border-top d-none">
+            <h2 class="mb-4">Quiz Results</h2>
+            <div class="card bg-dark">
+                <div class="card-body text-center">
+                    <h3 id="final-score" class="display-6 mb-3">Your Score: 0/0</h3>
+                    <div id="score-message" class="lead mb-4">Complete the quiz to see your results!</div>
+                    <div class="d-flex justify-content-center gap-3">
+                        <button id="review-btn" class="btn btn-info">
+                            <i class="fas fa-search me-2"></i>Review Answers
+                        </button>
+                        <button id="new-quiz-btn" class="btn btn-success">
+                            <i class="fas fa-plus me-2"></i>New Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="py-5 border-top">
+            <h2 class="mb-4">How It Works</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div style="background-color: transparent; border: solid white 0.5px; border-radius: 30px;" class="card bg-dark h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-primary bg-gradient text-white rounded-3 mb-3">
+                                <i class="fas fa-file-upload fa-2x"></i>
+                            </div>
+                            <h3 class="h5">Upload Document</h3>
+                            <p class="card-text">Upload your text study materials. We accept .txt files with your
+                                notes, articles, or study content.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div style="background-color: transparent; border: solid white 0.5px; border-radius: 30px;" class="card bg-dark h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-primary bg-gradient text-white rounded-3 mb-3">
+                                <i class="fas fa-robot fa-2x"></i>
+                            </div>
+                            <h3 class="h5">AI Analysis</h3>
+                            <p class="card-text">Our AI analyzes your content to identify key concepts, facts, and
+                                relationships between ideas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div style="background-color: transparent; border: solid white 0.5px; border-radius: 30px;" class="card bg-dark h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-primary bg-gradient text-white rounded-3 mb-3">
+                                <i class="fas fa-question-circle fa-2x"></i>
+                            </div>
+                            <h3 class="h5">Generate Quiz</h3>
+                            <p class="card-text">Get a personalized multiple-choice quiz generated based on your
+                                content to test your knowledge.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-5 border-top">
+            <h2 style="font-family: 'Courier New', Courier, monospace;" class="mb-4">About DeepGaze</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p style="font-family: 'Courier New', Courier, monospace;">DeepGaze is an intelligent quiz generation platform that uses advanced AI technology to create
+                        personalized quizzes from your study materials. Our goal is to make learning more effective
+                        and engaging by helping students test their knowledge and identify areas for improvement.</p>
+                    <p>The platform utilizes powerful language models to understand your content and generate relevant,
+                        challenging questions that reinforce key concepts and test your understanding.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div style="background-color: transparent; border: solid white 0.5px; border-radius: 30px;" class="card bg-dark">
+                        <div class="card-body">
+                            <h5 style="font-family: 'Times New Roman', Times, serif; font-size: medium;" class="card-title">Benefits</h5>
+                            <ul>
+                                <li>Save time creating study materials</li>
+                                <li>Improve knowledge retention</li>
+                                <li>Identify knowledge gaps</li>
+                                <li>Practice with targeted questions</li>
+                                <li>Make studying more interactive</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 style="font-family: 'Times New Roman', Times, serif;"><i class="fas fa-eye me-2"></i>DeepGaze</h5>
+                    <p style="font-family: Arial, Helvetica, sans-serif;">Enhance your learning with AI-powered quizzes.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 DeepGaze. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+    </body>
+</html>

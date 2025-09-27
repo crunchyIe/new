@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Generated Practice Questions</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        .card {
+            background-color: #1e1e1e;
+            border-color: #333;
+        }
+        .card-header {
+            background-color: #252525;
+            border-bottom-color: #333;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            color: #ffffff;
+        }
+        .question-card p {
+            color: #ffffff;
+        }
+        .bg-primary {
+            background-color: #003366 !important;
+        }
+        .text-primary {
+            color: #4d94ff !important;
+        }
+        .btn-outline-secondary {
+            color: #adb5bd;
+            border-color: #adb5bd;
+        }
+        .btn-outline-secondary:hover {
+            background-color: #adb5bd;
+            color: #121212;
+        }
+        .btn-outline-primary {
+            color: #4d94ff;
+            border-color: #4d94ff;
+        }
+        .btn-outline-primary:hover {
+            background-color: #003366;
+            color: #fff;
+            border-color: #003366;
+        }
+        .btn-outline-info {
+            color: #5bc0de;
+            border-color: #5bc0de;
+        }
+        .btn-outline-info:hover {
+            background-color: #31708f;
+            color: #fff;
+            border-color: #31708f;
+        }
+        .nav-tabs {
+            border-bottom-color: #333;
+        }
+        .nav-tabs .nav-link {
+            color: #adb5bd;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: #252525;
+            color: #4d94ff;
+            border-color: #333 #333 #252525;
+        }
+        .tab-content {
+            background-color: #252525;
+            border: 1px solid #333;
+            border-top: none;
+        }
+        .form-check-input {
+            background-color: #333;
+            border-color: #555;
+        }
+        .form-check-input:checked {
+            background-color: #003366;
+            border-color: #003366;
+        }
+        .form-check label {
+            color: #ffffff;
+        }
+        .bg-light {
+            background-color: #2a2a2a !important;
+            color: #e0e0e0;
+        }
+        .badge.bg-info {
+            background-color: #31708f !important;
+        }
+        .badge.bg-warning {
+            background-color: #8a6d3b !important;
+        }
+        .alert-success {
+            background-color: #1e3b2f;
+            color: #a3cfbb;
+            border-color: #2c5741;
+        }
+        .alert-secondary {
+            background-color: #2a2a2a;
+            color: #ffffff;
+            border-color: #444;
+        }
+        .correct {
+            border: 2px solid #28a745;
+            border-radius: 5px;
+            padding: 5px;
+            background-color: rgba(40, 167, 69, 0.1);
+        }
+        .incorrect {
+            border: 2px solid #dc3545;
+            border-radius: 5px;
+            padding: 5px;
+            background-color: rgba(220, 53, 69, 0.1);
+        }
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1e1e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container my-4">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h1 class="mb-0">
+                                <i class="fas fa-pencil-alt me-2 text-primary"></i>
+                                DeepGaze : Learn Smarter
+                            </h1>
+                            <div>
+                                <a href="/" class="btn btn-outline-secondary me-2">
+                                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Document Information -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h3 class="mb-0">{{ document.title }}</h3>
+                            </div>
+                            <div class="card-body">
+                                <!-- View Document Content -->
+                                <div class="d-flex justify-content-end mb-3">
+                                    <button class="btn btn-outline-info btn-sm" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#documentContent">
+                                        <i class="fas fa-eye me-1"></i> View Document Content
+                                    </button>
+                                </div>
+
+                                <!-- Document Content -->
+                                <div class="collapse mb-4" id="documentContent">
+                                    <div class="card card-body bg-light">
+                                        <h4 class="mb-3">Document Content</h4>
+                                        <div style="max-height: 300px; overflow-y: auto;">
+                                            <p style="white-space: pre-line;">{{ document.content }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tabs for Questions -->
+                                <ul class="nav nav-tabs" id="questionTabs" role="tablist">
+                                    <!-- MCQ Tab -->
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="mcq-tab" data-bs-toggle="tab"
+                                            data-bs-target="#mcq" type="button" role="tab" aria-controls="mcq"
+                                            aria-selected="true">
+                                            Multiple Choice Questions ({{ mcq_questions|length }})
+                                        </button>
+                                    </li>
+                                    <!-- Subjective Tab -->
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="subjective-tab" data-bs-toggle="tab"
+                                            data-bs-target="#subjective" type="button" role="tab"
+                                            aria-controls="subjective" aria-selected="false">
+                                            Subjective Questions ({{ subjective_questions|length }})
+                                        </button>
+                                    </li>
+                                    <!-- Numericals Tab -->
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="numericals-tab" data-bs-toggle="tab"
+                                            data-bs-target="#numericals" type="button" role="tab"
+                                            aria-controls="numericals" aria-selected="false">
+                                            Numericals ({{ numerical_questions|length }})
+                                        </button>
+                                    </li>
+                                </ul>
+
+                                <!-- Tabs Content -->
+                                <div class="tab-content p-3" id="questionTabsContent">
+
+                                    <!-- MCQ Tab Content -->
+                                    <div class='tab-pane fade show active' id='mcq' role='tabpanel'
+                                         aria-labelledby='mcq-tab'>
+                                        {% if mcq_questions %}
+                                            {% for question in mcq_questions %}
+                                            <!-- Question Card -->
+                                            <div class='card mb-4 question-card'>
+                                                <div class='card-header d-flex justify-content-between align-items-center'>
+                                                    <h5>Question {{ loop.index }}</h5>
+                                                    <span class='badge bg-info'>MCQ</span>
+                                                </div>
+                                                <div class='card-body'>
+                                                    <!-- Question Text -->
+                                                    <p>{{ question.question_text }}</p>
+
+                                                    <!-- Options -->
+                                                    {% for option in question.options.split(',') %}
+                                                    <div class='form-check mb-2'>
+                                                        <input type='radio' name="{{ question.id }}" value="{{ option }}" id="{{ question.id }}_option_{{ loop.index }}">
+                                                        <label for="{{ question.id }}_option_{{ loop.index }}">{{ option }}</label>
+                                                    </div>
+                                                    {% endfor %}
+
+                                                    <!-- Submit Button -->
+                                                    <button type='button' 
+                                                            class='btn btn-outline-primary btn-sm submit-answer mt-3'
+                                                            data-question-id="{{ question.id }}"
+                                                            data-correct-answer="{{ question.correct_answer }}">
+                                                        Submit
+                                                    </button>
+
+                                                    <!-- Feedback Section (Hidden by Default) -->
+                                                    <p id='feedback_{{ question.id }}' 
+                                                       style='display: none;' 
+                                                       class='mt-3 alert alert-success'>
+                                                        Correct Answer: {{ question.correct_answer }}
+                                                    </p>
+                                                </div><!-- End of Card Body -->
+                                            </div><!-- End of Question Card -->
+                                            {% endfor %}
+                                        {% else %}
+                                            No MCQs available.
+                                        {% endif %}
+                                    </div>
+
+                                    <!-- Subjective Tab Content -->
+                                    <div class='tab-pane fade' id='subjective' role='tabpanel'
+                                         aria-labelledby='subjective-tab'>
+                                        {% if subjective_questions %}
+                                            {% for question in subjective_questions %}
+                                            <!-- Question Card -->
+                                            <div class='card mb-4 question-card'>
+                                                <div class='card-header d-flex justify-content-between align-items-center'>
+                                                    <h5>Question {{ loop.index }}</h5>
+                                                    <span class='badge bg-warning'>Subjective</span>
+                                                </div>
+                                                <div class='card-body'>
+                                                    <!-- Question Text -->
+                                                    <p>{{ question.question_text }}</p>
+
+                                                    <!-- Reference Answer (Hidden by Default) -->
+                                                    <button type='button' 
+                                                            class='btn btn-outline-info btn-sm show-answer mt-3'
+                                                            data-question-id="{{ question.id }}">
+                                                        Show Reference Answer
+                                                    </button>
+
+                                                    <!-- Reference Answer Section -->
+                                                    <p id='reference_{{ question.id }}'
+                                                       style='display: none;' 
+                                                       class='mt-3 alert alert-secondary'>
+                                                        Reference Answer: {{ question.correct_answer }}
+                                                    </p>
+                                                </div><!-- End of Card Body -->
+                                            </div><!-- End of Question Card -->
+                                            {% endfor %}
+                                        {% else %}
+                                            No Subjective Questions available.
+                                        {% endif %}
+                                    </div><!-- End of Subjective Tab -->
+
+                                    <!-- Numericals Tab Content -->
+                                    <div class='tab-pane fade' id='numericals' role='tabpanel'
+                                         aria-labelledby='numericals-tab'>
+                                        {% if numerical_questions %}
+                                            {% for question in numerical_questions %}
+                                            <!-- Question Card -->
+                                            <div class='card mb-4 question-card'>
+                                                <div class='card-header d-flex justify-content-between align-items-center'>
+                                                    <h5>Question {{ loop.index }}</h5>
+                                                    <span class='badge bg-primary'>Numerical</span>
+                                                </div>
+                                                <div class='card-body'>
+                                                    <!-- Question Text -->
+                                                    <p>{{ question.question_text }}</p>
+
+                                                    <!-- Numerical Answer Input -->
+                                                    <input type="number" class="form-control mb-3" id="numerical_input_{{ question.id }}" placeholder="Enter your answer">
+
+                                                    <!-- Submit Button -->
+                                                    <button type='button'
+                                                            class='btn btn-outline-primary btn-sm submit-numerical-answer mt-3'
+                                                            data-question-id="{{ question.id }}"
+                                                            data-correct-answer="{{ question.correct_answer }}">
+                                                        Submit
+                                                    </button>
+
+                                                    <!-- Feedback Section (Hidden by Default) -->
+                                                    <p id='numerical_feedback_{{ question.id }}'
+                                                       style='display: none;'
+                                                       class='mt-3 alert alert-success'>
+                                                        Correct Answer: {{ question.correct_answer }}
+                                                    </p>
+                                                </div><!-- End of Card Body -->
+                                            </div><!-- End of Question Card -->
+                                            {% endfor %}
+                                        {% else %}
+                                            No Numericals available.
+                                        {% endif %}
+                                    </div><!-- End of Numericals Tab -->
+
+                                </div><!-- End of Tabs Content -->
+
+                                <!-- Final Submit Button Section -->
+                                    <div class="card mt-4">
+                                        <div class="card-body text-center">
+                                            <button id="final-submit" class="btn btn-primary btn-lg">
+                                                Submit All Answers
+                                            </button>
+                                            <div id="final-score" class="mt-4" style="display: none;">
+                                                <h3>Your Results</h3>
+                                                <div class="row mt-3">
+                                                    <div class="col">
+                                                        <h5>MCQ Questions</h5>
+                                                        <p style="color: white;" >Correct: <span id="mcq-correct" class="badge bg-success fs-5">0</span></p>
+                                                        <p style="color: white;">Wrong: <span id="mcq-wrong" class="badge bg-danger fs-5">0</span></p>
+                                                        <p style="color: white;">Not Answered: <span id="mcq-unanswered" class="badge bg-warning fs-5">0</span></p>
+                                                    </div>
+                                                    <div class="col">
+                                                        <h5>Numerical Questions</h5>
+                                                        <p style="color: white;">Correct: <span id="numerical-correct" class="badge bg-success fs-5">0</span></p>
+                                                        <p style="color: white;">Wrong: <span id="numerical-wrong" class="badge bg-danger fs-5">0</span></p>
+                                                        <p style="color: white;">Not Answered: <span id="numerical-unanswered" class="badge bg-warning fs-5">0</span></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Inline JavaScript Logic for Buttons and Tabs -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const finalSubmitBtn = document.getElementById('final-submit');
+            
+            finalSubmitBtn.addEventListener('click', function() {
+                // Calculate MCQ scores
+                const mcqQuestions = document.querySelectorAll('#mcq .question-card');
+                let mcqCorrect = 0;
+                let mcqWrong = 0;
+                let mcqUnanswered = 0;
+                
+                mcqQuestions.forEach(question => {
+                    const selectedOption = question.querySelector('input[type="radio"]:checked');
+                    const correctAnswer = question.querySelector('.submit-answer').getAttribute('data-correct-answer');
+                    
+                    if (!selectedOption) {
+                        mcqUnanswered++;
+                    } else if (selectedOption.value === correctAnswer) {
+                        mcqCorrect++;
+                    } else {
+                        mcqWrong++;
+                    }
+                });
+                
+                // Calculate Numerical scores
+                const numericalQuestions = document.querySelectorAll('#numericals .question-card');
+                let numericalCorrect = 0;
+                let numericalWrong = 0;
+                let numericalUnanswered = 0;
+                
+                numericalQuestions.forEach(question => {
+                    const input = question.querySelector('input[type="number"]');
+                    const correctAnswer = question.querySelector('.submit-numerical-answer').getAttribute('data-correct-answer');
+                    
+                    if (!input.value) {
+                        numericalUnanswered++;
+                    } else if (input.value == correctAnswer) {
+                        numericalCorrect++;
+                    } else {
+                        numericalWrong++;
+                    }
+                });
+                
+                // Update score display
+                document.getElementById('mcq-correct').textContent = mcqCorrect;
+                document.getElementById('mcq-wrong').textContent = mcqWrong;
+                document.getElementById('mcq-unanswered').textContent = mcqUnanswered;
+                
+                document.getElementById('numerical-correct').textContent = numericalCorrect;
+                document.getElementById('numerical-wrong').textContent = numericalWrong;
+                document.getElementById('numerical-unanswered').textContent = numericalUnanswered;
+                
+                // Show final score
+                document.getElementById('final-score').style.display = 'block';
+                
+                // Disable submit button
+                finalSubmitBtn.disabled = true;
+            });
+            // Handle Submit Buttons for MCQs
+            const submitButtons = document.querySelectorAll('.submit-answer');
+            submitButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const questionId = this.getAttribute('data-question-id');
+                    const correctAnswer = this.getAttribute('data-correct-answer');
+                    const selectedOption = document.querySelector(`input[name="${questionId}"]:checked`);
+
+                    if (selectedOption) {
+                        const selectedOptionContainer = selectedOption.parentElement;
+
+                        // Check if the selected answer is correct
+                        if (selectedOption.value === correctAnswer) {
+                            selectedOptionContainer.classList.add('correct'); // Add green border
+                        } else {
+                            selectedOptionContainer.classList.add('incorrect'); // Add red border
+                        }
+
+                        // Disable all options after submission
+                        const options = document.querySelectorAll(`input[name="${questionId}"]`);
+                        options.forEach(option => option.disabled = true);
+
+                        // Hide submit button after submission
+                        this.style.display = 'none';
+                    } else {
+                        alert("Please select an answer before submitting.");
+                    }
+                });
+            });
+
+            // Handle Show Answer Buttons for Subjective Questions
+            const showAnswerButtons = document.querySelectorAll('.show-answer');
+            showAnswerButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const questionId = this.getAttribute('data-question-id');
+                    const referenceElement = document.getElementById(`reference_${questionId}`);
+                    referenceElement.style.display = 'block'; // Show reference answer
+                    this.style.display = 'none'; // Hide show answer button
+                });
+            });
+
+            // Handle Submit Buttons for Numericals
+            const numericalSubmitButtons = document.querySelectorAll('.submit-numerical-answer');
+            numericalSubmitButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const questionId = this.getAttribute('data-question-id');
+                    const correctAnswer = this.getAttribute('data-correct-answer');
+                    const inputElement = document.getElementById(`numerical_input_${questionId}`);
+                    const feedbackElement = document.getElementById(`numerical_feedback_${questionId}`);
+                    if (inputElement && inputElement.value !== "") {
+                        if (inputElement.value == correctAnswer) {
+                            inputElement.classList.add('correct');
+                        } else {
+                            inputElement.classList.add('incorrect');
+                        }
+                        inputElement.disabled = true;
+                        feedbackElement.style.display = 'block';
+                        this.style.display = 'none';
+                    } else {
+                        alert("Please enter your answer before submitting.");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
